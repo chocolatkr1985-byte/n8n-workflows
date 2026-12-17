@@ -1,0 +1,152 @@
+{
+  "name": "Lumi-запись",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Запись в салон  Lumi",
+        "formDescription": "Выберите услугу и удобную дату - мы подтвердим запись.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Имя"
+            },
+            {
+              "fieldLabel": "Телефон"
+            },
+            {
+              "fieldLabel": "Услуга",
+              "fieldType": "radio",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Стрижка"
+                  },
+                  {
+                    "option": "Окрашивание"
+                  },
+                  {
+                    "option": "Маникюр"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Дата визита",
+              "fieldType": "date"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [
+        0,
+        0
+      ],
+      "id": "883adc28-c72c-4831-ab53-e2a40b9e5f4e",
+      "name": "On form submission",
+      "webhookId": "589e245c-1dfc-4eeb-9277-7087fce215d8"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "vsEGODiX09lkTIOA",
+          "mode": "list",
+          "cachedResultName": "Bookings",
+          "cachedResultUrl": "/projects/0YpjUI05doYbkc0O/datatables/vsEGODiX09lkTIOA"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "name": "={{ $json['Имя'] }}",
+            "phone": "={{ $json['Телефон'] }}",
+            "service": "={{ $json['Услуга'] }}",
+            "visit_date": "={{ $json['Дата визита'] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "service",
+              "displayName": "service",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "visit_date",
+              "displayName": "visit_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "83bf231b-bda3-4d92-9b2d-49848e80e370",
+      "name": "Insert row"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Insert row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "528dfa6a-b734-46e1-9d11-5c399d743c82",
+  "meta": {
+    "instanceId": "5c9291c56cb6544802373aace9f00558fbc080525e3eea31f98b9a6483e86a1c"
+  },
+  "nodeGroups": [],
+  "id": "2RuQhPmADNNyuusp",
+  "tags": []
+}
