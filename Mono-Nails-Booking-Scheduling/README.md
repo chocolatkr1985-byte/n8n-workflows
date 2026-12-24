@@ -1,50 +1,33 @@
-# Mono Nails — n8n Booking & Scheduling Exercises
+# Mono Nails — Booking & Scheduling (n8n)
 
-A set of learning workflows created for a nail salon use case.
+A learning portfolio project based on a nail salon booking workflow.
 
-## 1. Booking form
+## Booking workflow
 
-The booking workflow collects client details through an n8n Form and stores each submission in an n8n Data Table.
+`On form submission → Edit Fields → Edit Fields1 → Insert row`
 
-### Flow
+- **On form submission** — collects client name, phone, service, master, and appointment date.
+- **Edit Fields** — calculates `days_left` from the selected appointment date.
+- **Edit Fields1** — prepares a general reminder and a personalized reminder text.
+- **Insert row** — saves booking details and `days_left` to the `mono_nails_bookings` Data Table.
 
-`On form submission → Edit Fields → Insert row`
+The workflow prepares reminder text fields; it does not send messages because no messaging node is included.
 
-### Form fields
+## Data table
 
-- Client name
-- Phone
-- Service (dropdown)
-- Master (dropdown)
-- Appointment date (date)
+`client_name`, `phone`, `service`, `master`, `appointment_date`, `days_left`.
 
-The **Edit Fields** node calculates `days_left` from the selected appointment date. The **Insert row** node stores the submitted details and calculated value in the `mono_nails_bookings` Data Table.
+## Daily schedule example
 
-### Setup after import
+`Mono_Nails_Daily_Schedule.json` is a separate learning example containing a Schedule Trigger configured for 09:00 in `Europe/Kyiv`. It currently has no downstream action nodes.
 
-The JSON is a sanitized portfolio copy. Before running it in your own n8n instance:
+## Import notes
 
-1. Import `Mono_Nails_Booking.json`.
-2. Select or create your own Data Table.
-3. Replace the `YOUR_N8N_DATA_TABLE_ID` placeholder by selecting the table in the Insert row node.
-4. Check the form fields and column mappings.
-5. Test the form before publishing.
+These are sanitized portfolio copies. The Booking workflow is inactive by default. After importing:
+1. Select or create your own Data Table in **Insert row**.
+2. Check the field mappings.
+3. Test the form before publishing.
 
-The workflow is inactive by default. It contains no live client submissions or instance-specific IDs.
+## Privacy
 
-## 2. Daily schedule trigger
-
-`Mono_Nails_Daily_Schedule.json` contains a standalone Schedule Trigger configured for 09:00 in the `Europe/Kyiv` timezone.
-
-**Learning example only:** this file currently contains only the trigger node and has no downstream actions. It demonstrates scheduling, not a complete reminder automation.
-
-## Tools
-
-- n8n Forms
-- n8n Data Tables
-- Edit Fields
-- Schedule Trigger
-
-## Security
-
-These files are sanitized portfolio examples. They do not include credentials, client test submissions, live Data Table IDs, workflow IDs, or instance identifiers. Configure your own resources after import.
+Execution samples, test submissions, instance-specific identifiers, and the live Data Table identifier have been removed or replaced. No credentials are included.
