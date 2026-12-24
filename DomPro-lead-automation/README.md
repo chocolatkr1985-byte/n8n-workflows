@@ -13,6 +13,31 @@ A practical n8n workflow that receives website enquiries, normalizes the submitt
    - Budget **< 1,000** — sends a standard new-lead notification.
 6. **Respond to Webhook** — returns a confirmation response to the website.
 
+## Screenshots
+
+### 1. Workflow architecture
+![DomPro n8n workflow overview](./01-workflow-overview.png)
+
+### 2. Telegram notifications
+Shows the two notification paths: high-budget and standard enquiries. Test contact details are masked.
+![Telegram notification examples](./02-telegram-notifications.png)
+
+### 3. Google Sheets lead log
+Example of submitted leads stored in the spreadsheet. Personal contact fields are masked.
+![Google Sheets lead log](./03-google-sheets-leads.png)
+
+### 4. Request data mapping
+The incoming form fields are mapped and the budget is converted to a number. The threshold is set to 1,000.
+![Request data mapping](./04-order-data-mapping.png)
+
+### 5. Budget condition
+The IF node routes requests where the budget is greater than or equal to the threshold.
+![Budget IF condition](./05-budget-if-condition.png)
+
+### 6. Successful executions
+Execution history showing successful workflow runs through the relevant branches.
+![Successful n8n executions](./06-successful-execution.png)
+
 ## Data fields
 
 - Name
