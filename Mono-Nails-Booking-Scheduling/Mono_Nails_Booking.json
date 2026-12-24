@@ -1,0 +1,114 @@
+{
+  "name": "Mono Nails — Booking",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Онлайн-запис у Mono Nails",
+        "formDescription": "Заповніть форму, щоб записатися на манікюр. Оберіть послугу, майстра та зручну дату. Ми підтвердимо ваш запис.",
+        "formFields": {
+          "values": [
+            { "fieldLabel": "Ім'я клієнта", "requiredField": true },
+            { "fieldLabel": "Телефон", "requiredField": true },
+            {
+              "fieldLabel": "Послуга",
+              "fieldType": "dropdown",
+              "fieldOptions": { "values": [
+                { "option": "Манікюр гібридний" },
+                { "option": "Манікюр з укріпленням" },
+                { "option": "Нарощення нігтів" },
+                { "option": "Педикюр" },
+                { "option": "Зняття гелю" }
+              ]},
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Майстер",
+              "fieldType": "dropdown",
+              "fieldOptions": { "values": [
+                { "option": "Марина" },
+                { "option": "Катерина" },
+                { "option": "Олена" }
+              ]},
+              "requiredField": true
+            },
+            { "fieldLabel": "Дата запису", "fieldType": "date", "requiredField": true }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.8,
+      "position": [0, 0],
+      "id": "a03c9d64-cdf7-45a9-97d3-577597b51416",
+      "name": "On form submission"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "YOUR_N8N_DATA_TABLE_ID",
+          "mode": "list",
+          "cachedResultName": "mono_nails_bookings",
+          "cachedResultUrl": ""
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "client_name": "={{ $json['Ім\\'я клієнта'] }}",
+            "phone": "={{ $json['Телефон'] }}",
+            "service": "={{ $json['Послуга'] }}",
+            "master": "={{ $json['Майстер'] }}",
+            "appointment_date": "={{ $json['Дата запису'] }}",
+            "days_left": "={{ $json.days_left }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            { "id": "client_name", "displayName": "client_name", "required": false, "defaultMatch": false, "display": true, "type": "string", "readOnly": false, "removed": false },
+            { "id": "phone", "displayName": "phone", "required": false, "defaultMatch": false, "display": true, "type": "string", "readOnly": false, "removed": false },
+            { "id": "service", "displayName": "service", "required": false, "defaultMatch": false, "display": true, "type": "string", "readOnly": false, "type": "string", "readOnly": false, "removed": false },
+            { "id": "master", "displayName": "master", "required": false, "defaultMatch": false, "display": true, "type": "string", "readOnly": false, "removed": false },
+            { "id": "appointment_date", "displayName": "appointment_date", "required": false, "defaultMatch": false, "display": true, "type": "string", "readOnly": false, "removed": false },
+            { "id": "days_left", "displayName": "days_left", "required": false, "defaultMatch": false, "display": true, "type": "number", "readOnly": false, "removed": false }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [448, 0],
+      "id": "abb9dbd0-0de3-4262-90e6-32c6ec498cbe",
+      "name": "Insert row"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "130712cb-6b41-4671-91d9-b5ae1dc4d695",
+              "name": "days_left",
+              "value": "={{ Math.ceil($json['Дата запису'].toDateTime().diff($now, 'days').days) }}",
+              "type": "number"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [224, 0],
+      "id": "b31b0acc-7105-4811-8500-f272cfed7191",
+      "name": "Edit Fields"
+    }
+  ],
+  "connections": {
+    "On form submission": { "main": [[{ "node": "Edit Fields", "type": "main", "index": 0 }]] },
+    "Edit Fields": { "main": [[{ "node": "Insert row", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1", "binaryMode": "separate" },
+  "nodeGroups": [],
+  "tags": []
+}
