@@ -3,11 +3,20 @@
   "nodes": [
     {
       "parameters": {
-        "rule": { "interval": [{ "triggerAtHour": 9 }] }
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
       },
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.4,
-      "position": [0, 0],
+      "position": [
+        0,
+        0
+      ],
       "id": "7989b33b-26b8-4caa-8c17-67d27484083d",
       "name": "Schedule Trigger"
     }

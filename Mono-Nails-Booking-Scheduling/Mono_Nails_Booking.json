@@ -7,38 +7,71 @@
         "formDescription": "Заповніть форму, щоб записатися на манікюр. Оберіть послугу, майстра та зручну дату. Ми підтвердимо ваш запис.",
         "formFields": {
           "values": [
-            { "fieldLabel": "Ім'я клієнта", "requiredField": true },
-            { "fieldLabel": "Телефон", "requiredField": true },
+            {
+              "fieldLabel": "Ім'я клієнта",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Телефон",
+              "requiredField": true
+            },
             {
               "fieldLabel": "Послуга",
               "fieldType": "dropdown",
-              "fieldOptions": { "values": [
-                { "option": "Манікюр гібридний" },
-                { "option": "Манікюр з укріпленням" },
-                { "option": "Нарощення нігтів" },
-                { "option": "Педикюр" },
-                { "option": "Зняття гелю" }
-              ]},
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Манікюр гібридний"
+                  },
+                  {
+                    "option": "Манікюр з укріпленням"
+                  },
+                  {
+                    "option": "Нарощення нігтів"
+                  },
+                  {
+                    "option": "Педикюр"
+                  },
+                  {
+                    "option": "Зняття гелю"
+                  }
+                ]
+              },
               "requiredField": true
             },
             {
               "fieldLabel": "Майстер",
               "fieldType": "dropdown",
-              "fieldOptions": { "values": [
-                { "option": "Марина" },
-                { "option": "Катерина" },
-                { "option": "Олена" }
-              ]},
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Марина"
+                  },
+                  {
+                    "option": "Катерина"
+                  },
+                  {
+                    "option": "Олена"
+                  }
+                ]
+              },
               "requiredField": true
             },
-            { "fieldLabel": "Дата запису", "fieldType": "date", "requiredField": true }
+            {
+              "fieldLabel": "Дата запису",
+              "fieldType": "date",
+              "requiredField": true
+            }
           ]
         },
         "options": {}
       },
       "type": "n8n-nodes-base.formTrigger",
       "typeVersion": 2.8,
-      "position": [0, 0],
+      "position": [
+        0,
+        0
+      ],
       "id": "a03c9d64-cdf7-45a9-97d3-577597b51416",
       "name": "On form submission"
     },
@@ -63,12 +96,66 @@
           },
           "matchingColumns": [],
           "schema": [
-            { "id": "client_name", "displayName": "client_name", "required": false, "defaultMatch": false, "display": true, "type": "string", "readOnly": false, "removed": false },
-            { "id": "phone", "displayName": "phone", "required": false, "defaultMatch": false, "display": true, "type": "string", "readOnly": false, "removed": false },
-            { "id": "service", "displayName": "service", "required": false, "defaultMatch": false, "display": true, "type": "string", "readOnly": false, "removed": false },
-            { "id": "master", "displayName": "master", "required": false, "defaultMatch": false, "display": true, "type": "string", "readOnly": false, "removed": false },
-            { "id": "appointment_date", "displayName": "appointment_date", "required": false, "defaultMatch": false, "display": true, "type": "string", "readOnly": false, "removed": false },
-            { "id": "days_left", "displayName": "days_left", "required": false, "defaultMatch": false, "display": true, "type": "number", "readOnly": false, "removed": false }
+            {
+              "id": "client_name",
+              "displayName": "client_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "service",
+              "displayName": "service",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "master",
+              "displayName": "master",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "appointment_date",
+              "displayName": "appointment_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "days_left",
+              "displayName": "days_left",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            }
           ],
           "attemptToConvertTypes": false,
           "convertFieldsToString": false
@@ -77,7 +164,10 @@
       },
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
-      "position": [448, 0],
+      "position": [
+        672,
+        0
+      ],
       "id": "abb9dbd0-0de3-4262-90e6-32c6ec498cbe",
       "name": "Insert row"
     },
@@ -98,17 +188,84 @@
       },
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
-      "position": [224, 0],
+      "position": [
+        224,
+        0
+      ],
       "id": "b31b0acc-7105-4811-8500-f272cfed7191",
       "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "77488779-959d-4640-aee2-107f51f1a1f4",
+              "name": "reminder ",
+              "value": "=Нагадування: через {{ $json.days_left }} днів візит до салону.",
+              "type": "string"
+            },
+            {
+              "id": "09489776-2e2c-4afd-840d-1d1fd2e0f1c3",
+              "name": "personal_reminder",
+              "value": "=Вітаємо, {{ $json[\"Ім'я клієнта\"] }}! Нагадуємо, що через {{ $json.days_left }} днів у вас запис на послугу «{{ $json['Послуга'] }}». Ваш майстер — {{ $json['Майстер'] }}.",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "8484f2de-7f86-4068-8bf7-c16f7b4b2833",
+      "name": "Edit Fields1"
     }
   ],
   "connections": {
-    "On form submission": { "main": [[{ "node": "Edit Fields", "type": "main", "index": 0 }]] },
-    "Edit Fields": { "main": [[{ "node": "Insert row", "type": "main", "index": 0 }]] }
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Insert row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
   },
   "active": false,
-  "settings": { "executionOrder": "v1", "binaryMode": "separate" },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
   "nodeGroups": [],
   "tags": []
 }
