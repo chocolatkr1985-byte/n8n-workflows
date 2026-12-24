@@ -65,7 +65,7 @@
           "schema": [
             { "id": "client_name", "displayName": "client_name", "required": false, "defaultMatch": false, "display": true, "type": "string", "readOnly": false, "removed": false },
             { "id": "phone", "displayName": "phone", "required": false, "defaultMatch": false, "display": true, "type": "string", "readOnly": false, "removed": false },
-            { "id": "service", "displayName": "service", "required": false, "defaultMatch": false, "display": true, "type": "string", "readOnly": false, "type": "string", "readOnly": false, "removed": false },
+            { "id": "service", "displayName": "service", "required": false, "defaultMatch": false, "display": true, "type": "string", "readOnly": false, "removed": false },
             { "id": "master", "displayName": "master", "required": false, "defaultMatch": false, "display": true, "type": "string", "readOnly": false, "removed": false },
             { "id": "appointment_date", "displayName": "appointment_date", "required": false, "defaultMatch": false, "display": true, "type": "string", "readOnly": false, "removed": false },
             { "id": "days_left", "displayName": "days_left", "required": false, "defaultMatch": false, "display": true, "type": "number", "readOnly": false, "removed": false }
